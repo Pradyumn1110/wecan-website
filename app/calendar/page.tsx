@@ -92,6 +92,32 @@ const transcendentalMellows = [
   "Every soul is unique. Understand your position and conduct your activities according to the instructions of Bhagavatam. Be honest, remember Krishna intensely in all your activities. Don't hanker and you will have your freedom to preach. This I guarantee.",
 ];
 
+const januaryByLocation: Record<"India" | "New Zealand" | "Australia", CalendarDay[]> = {
+  India: january2027,
+  "New Zealand": january2027.map((day) => {
+    if (day.date === 4) return { ...day, breakFast: "06:12 (sunrise) - 10:43 (1/3 of daylight) LT" };
+    if (day.date === 20) {
+      return {
+        ...day,
+        breakFast: "06:12 (sunrise) - 10:48 (1/3 of daylight) LT",
+        events: day.events.map((event) => event.startsWith("Break fast") ? "Break fast 06:12 (sunrise) - 10:48 (1/3 of daylight) LT" : event),
+      };
+    }
+    return day;
+  }),
+  Australia: january2027.map((day) => {
+    if (day.date === 4) return { ...day, breakFast: "05:48 (sunrise) - 10:25 (1/3 of daylight) LT" };
+    if (day.date === 20) return { ...day, breakFast: "05:51 (sunrise) - 10:29 (1/3 of daylight) LT" };
+    return day;
+  }),
+};
+
+const locationDetails = {
+  India: { label: "Bombay [India]", masa: "Pausa (Narayana) Masa, Gaurabda 540" },
+  "New Zealand": { label: "Auckland [New Zealand]", masa: "Pausa (Narayana) Masa, Gaurabda 540" },
+  Australia: { label: "Sydney [Australia]", masa: "Pausa (Narayana) Masa, Gaurabda 540" },
+};
+
 export default function CalendarPage() {
   const [selectedDay, setSelectedDay] = useState<CalendarDay | null>(null);
   const [quoteDay, setQuoteDay] = useState(1);
@@ -100,10 +126,10 @@ export default function CalendarPage() {
   const currentMonth = {
     name: "JANUARY 2027",
     shortName: "January 2027",
-    days: january2027,
+    days: januaryByLocation[location],
     firstDayOffset: 5,
     todayDate: null,
-    masa: "Pausa (Narayana) Masa, Gaurabda 540",
+    masa: locationDetails[location].masa,
   };
 
   const cells: (CalendarDay | null)[] = [
@@ -111,11 +137,13 @@ export default function CalendarPage() {
     ...currentMonth.days,
   ];
 
-  const locationLabel = location === "India"
-    ? "Bombay [India]"
-    : location === "New Zealand"
-      ? "Auckland [New Zealand]"
-      : "Sydney [Australia]";
+  const locationLabel = locationDetails[location].label;
+
+  const changeLocation = (nextLocation: "India" | "New Zealand" | "Australia") => {
+    setLocation(nextLocation);
+    setSelectedDay(null);
+    setQuoteDay(1);
+  };
 
   return (
     <main className="min-h-screen bg-[#f5efe7] text-[#33251f]">
@@ -201,6 +229,20 @@ export default function CalendarPage() {
               <h1 className="mt-2 font-serif text-3xl font-bold tracking-wide text-[#8e3f20] sm:text-5xl">{currentMonth.name}</h1>
               <p className="mt-3 text-sm font-medium text-[#68483a] sm:text-base">{locationLabel}</p>
               <p className="mt-1 text-xs text-[#977665] sm:text-sm">{currentMonth.masa}</p>
+            </div>
+
+            <div className="mx-auto mt-5 flex w-fit flex-wrap items-center justify-center gap-1 rounded-full border border-[#8b5638]/15 bg-[#fffdf9] p-1" aria-label="Calendar location">
+              {(["India", "New Zealand", "Australia"] as const).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => changeLocation(item)}
+                  aria-pressed={location === item}
+                  className={`rounded-full px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition sm:px-4 ${location === item ? "bg-[#70452f] text-white shadow-sm" : "text-[#70452f] hover:bg-[#f4e7d8]"}`}
+                >
+                  {item}
+                </button>
+              ))}
             </div>
           </div>
 
