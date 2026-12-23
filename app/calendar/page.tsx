@@ -244,6 +244,7 @@ export default function CalendarPage() {
               }
 
               const isToday = currentMonth.todayDate !== null && day.date === currentMonth.todayDate;
+              const isSelected = quoteDay === day.date;
               const hasEvents = day.events.length > 0;
 
               return (
@@ -261,11 +262,18 @@ export default function CalendarPage() {
                     hover:z-10 hover:bg-[#fff3e4]
                     hover:shadow-[inset_0_0_0_2px_#c47a35]
                     sm:min-h-[170px] sm:p-3
+                    ${isSelected ? "z-[1] bg-[#fff1da] shadow-[inset_0_0_0_3px_#a85f2c]" : ""}
                     ${isToday ? "bg-[#fff4cf]" : ""}
                     ${hasEvents ? "bg-[#fffaf1]" : ""}
                   `}
+                  aria-pressed={isSelected}
                 >
 
+                  {isSelected && (
+                    <span className="absolute right-2 top-2 rounded-full bg-[#8e3f20] px-2 py-0.5 text-[7px] font-bold uppercase tracking-wider text-white sm:right-3 sm:top-3 sm:text-[8px]">
+                      Selected
+                    </span>
+                  )}
 
                   {/* Date number */}
 
@@ -275,11 +283,13 @@ export default function CalendarPage() {
                       rounded-full text-sm font-bold
                       sm:h-10 sm:w-10 sm:text-base
                       ${
-                        day.fast
-                          ? "bg-[#b86d32] text-white"
-                          : isToday
-                            ? "bg-[#d18a18] text-white"
-                            : "text-[#17467c]"
+                        isSelected
+                          ? "bg-[#8e3f20] text-white ring-2 ring-[#e6b978] ring-offset-2"
+                          : day.fast
+                            ? "bg-[#b86d32] text-white"
+                            : isToday
+                              ? "bg-[#d18a18] text-white"
+                              : "text-[#17467c]"
                       }
                     `}
                   >
