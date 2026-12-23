@@ -13,311 +13,38 @@ type CalendarDay = {
   breakFast?: string;
 };
 
-const september2026: CalendarDay[] = [
-  {
-    date: 1,
-    weekday: "Tuesday",
-    tithi: "Caturthi",
-    paksa: "K",
-    naksatra: "Revati",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 2,
-    weekday: "Wednesday",
-    tithi: "Pancami",
-    paksa: "K",
-    naksatra: "Asvini",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 3,
-    weekday: "Thursday",
-    tithi: "Sasti",
-    paksa: "K",
-    naksatra: "Bharani",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 4,
-    weekday: "Friday",
-    tithi: "Saptami",
-    paksa: "K",
-    naksatra: "Krittika",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 5,
-    weekday: "Saturday",
-    tithi: "Astami",
-    paksa: "K",
-    naksatra: "Mrigasira",
-    fast: true,
-    events: [
-      "Sri Krsna Janmastami: Appearance of Lord Sri Krsna",
-      "(Fast till midnight)",
-    ],
-  },
-  {
-    date: 6,
-    weekday: "Sunday",
-    tithi: "Dasami",
-    paksa: "K",
-    naksatra: "Ardra",
-    fast: true,
-    events: [
-      "Nandotsava",
-      "Srila Prabhupada -- Appearance",
-      "(Fast till noon)",
-    ],
-  },
-  {
-    date: 7,
-    weekday: "Monday",
-    tithi: "Ekadasi (suitable for fasting)",
-    paksa: "K",
-    naksatra: "Punarvasu",
-    fast: true,
-    events: ["Fasting for Annada Ekadasi"],
-  },
-  {
-    date: 8,
-    weekday: "Tuesday",
-    tithi: "Dvadasi",
-    paksa: "K",
-    naksatra: "Pusyami",
-    fast: false,
-    events: [],
-    breakFast: "06:32 (sunrise) - 10:23 (1/3 of daylight) LT",
-  },
-  {
-    date: 9,
-    weekday: "Wednesday",
-    tithi: "Trayodasi",
-    paksa: "K",
-    naksatra: "Aslesa",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 10,
-    weekday: "Thursday",
-    tithi: "Caturdasi",
-    paksa: "K",
-    naksatra: "Magha",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 11,
-    weekday: "Friday",
-    tithi: "Amavasya",
-    paksa: "K",
-    naksatra: "Purva-phalguni",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 12,
-    weekday: "Saturday",
-    tithi: "Pratipat",
-    paksa: "G",
-    naksatra: "Uttara-phalguni",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 13,
-    weekday: "Sunday",
-    tithi: "Dvitiya",
-    paksa: "G",
-    naksatra: "Hasta",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 14,
-    weekday: "Monday",
-    tithi: "Tritiya",
-    paksa: "G",
-    naksatra: "Citra",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 15,
-    weekday: "Tuesday",
-    tithi: "Caturthi",
-    paksa: "G",
-    naksatra: "Swati",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 16,
-    weekday: "Wednesday",
-    tithi: "Pancami",
-    paksa: "G",
-    naksatra: "Visakha",
-    fast: false,
-    events: [
-      "Srimati Sita Thakurani (Sri Advaita's consort) -- Appearance",
-    ],
-  },
-  {
-    date: 17,
-    weekday: "Thursday",
-    tithi: "Sasti",
-    paksa: "G",
-    naksatra: "Anuradha",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 18,
-    weekday: "Friday",
-    tithi: "Saptami",
-    paksa: "G",
-    naksatra: "Jyestha",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 19,
-    weekday: "Saturday",
-    tithi: "Astami",
-    paksa: "G",
-    naksatra: "Mula",
-    fast: true,
-    events: [
-      "Radhastami: Appearance of Srimati Radharani",
-      "(Fast till noon)",
-    ],
-  },
-  {
-    date: 20,
-    weekday: "Sunday",
-    tithi: "Navami",
-    paksa: "G",
-    naksatra: "Mula",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 21,
-    weekday: "Monday",
-    tithi: "Dasami",
-    paksa: "G",
-    naksatra: "Purva-asadha",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 22,
-    weekday: "Tuesday",
-    tithi: "Ekadasi (suitable for fasting)",
-    paksa: "G",
-    naksatra: "Uttara-asadha",
-    fast: true,
-    events: [
-      "Fasting for Parsva Ekadasi",
-      "(Fast till noon for Vamanadeva, with feast tomorrow)",
-    ],
-  },
-  {
-    date: 23,
-    weekday: "Wednesday",
-    tithi: "Dvadasi",
-    paksa: "G",
-    naksatra: "Sravana",
-    fast: false,
-    events: [
-      "Sri Vamana Dvadasi: Appearance of Lord Vamanadeva",
-      "(Fasting is done yesterday, today is feast)",
-      "Srila Jiva Gosvami -- Appearance",
-    ],
-    breakFast: "after 10:31 (1/4 of tithi) LT",
-  },
-  {
-    date: 24,
-    weekday: "Thursday",
-    tithi: "Trayodasi",
-    paksa: "G",
-    naksatra: "Dhanista",
-    fast: true,
-    events: [
-      "Srila Bhaktivinoda Thakura -- Appearance",
-      "(Fast till noon)",
-    ],
-  },
-  {
-    date: 25,
-    weekday: "Friday",
-    tithi: "Caturdasi",
-    paksa: "G",
-    naksatra: "Satabhisa",
-    fast: false,
-    events: [
-      "Ananta Caturdasi Vrata",
-      "Srila Haridasa Thakura -- Disappearance",
-      "Last day of the second Caturmasya month [PURNIMA SYSTEM]",
-    ],
-  },
-  {
-    date: 26,
-    weekday: "Saturday",
-    tithi: "Purnima",
-    paksa: "G",
-    naksatra: "Purva-bhadra",
-    fast: false,
-    events: [
-      "Sri Visvarupa Mahotsava",
-      "Bhadra Purnima",
-      "Acceptance of sannyasa by Srila Prabhupada",
-      "Third month of Caturmasya begins [PURNIMA SYSTEM]",
-      "(milk fast for one month)",
-    ],
-  },
-  {
-    date: 27,
-    weekday: "Sunday",
-    tithi: "Pratipat",
-    paksa: "K",
-    naksatra: "Uttara-bhadra",
-    fast: false,
-    events: ["First day of Daylight Saving Time"],
-  },
-  {
-    date: 28,
-    weekday: "Monday",
-    tithi: "Dvitiya",
-    paksa: "K",
-    naksatra: "Revati",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 29,
-    weekday: "Tuesday",
-    tithi: "Tritiya",
-    paksa: "K",
-    naksatra: "Asvini",
-    fast: false,
-    events: [],
-  },
-  {
-    date: 30,
-    weekday: "Wednesday",
-    tithi: "Caturthi",
-    paksa: "K",
-    naksatra: "Bharani",
-    fast: false,
-    events: [],
-  },
+const january2027: CalendarDay[] = [
+  { date: 1, weekday: "Friday", tithi: "Navami", paksa: "K", naksatra: "Citra", fast: false, events: [] },
+  { date: 2, weekday: "Saturday", tithi: "Dasami", paksa: "K", naksatra: "Swati", fast: false, events: [] },
+  { date: 3, weekday: "Sunday", tithi: "Ekadasi (suitable for fasting)", paksa: "K", naksatra: "Visakha", fast: true, events: ["Fasting for Saphala Ekadasi", "Sri Devananda Pandita -- Disappearance"] },
+  { date: 4, weekday: "Monday", tithi: "Dvadasi", paksa: "K", naksatra: "Anuradha", fast: false, events: [], breakFast: "07:12 (sunrise) - 10:53 (1/3 of daylight) LT" },
+  { date: 5, weekday: "Tuesday", tithi: "Trayodasi", paksa: "K", naksatra: "Jyestha", fast: false, events: ["Sri Mahesa Pandita -- Disappearance", "Sri Uddharana Datta Thakura -- Disappearance"] },
+  { date: 6, weekday: "Wednesday", tithi: "Caturdasi", paksa: "K", naksatra: "Mula", fast: false, events: [] },
+  { date: 7, weekday: "Thursday", tithi: "Amavasya", paksa: "K", naksatra: "Purva-asadha", fast: false, events: [] },
+  { date: 8, weekday: "Friday", tithi: "Pratipat", paksa: "G", naksatra: "Purva-asadha", fast: false, events: ["Sri Locana Dasa Thakura -- Appearance"] },
+  { date: 9, weekday: "Saturday", tithi: "Dvitiya", paksa: "G", naksatra: "Uttara-asadha", fast: false, events: [] },
+  { date: 10, weekday: "Sunday", tithi: "Tritiya", paksa: "G", naksatra: "Sravana", fast: false, events: ["Srila Jiva Gosvami -- Disappearance", "Sri Jagadisa Pandita -- Disappearance"] },
+  { date: 11, weekday: "Monday", tithi: "Tritiya", paksa: "G", naksatra: "Dhanista", fast: false, events: [] },
+  { date: 12, weekday: "Tuesday", tithi: "Caturthi", paksa: "G", naksatra: "Satabhisa", fast: false, events: [] },
+  { date: 13, weekday: "Wednesday", tithi: "Pancami", paksa: "G", naksatra: "Purva-bhadra", fast: false, events: [] },
+  { date: 14, weekday: "Thursday", tithi: "Sasti", paksa: "G", naksatra: "Uttara-bhadra", fast: false, events: ["Makara Sankranti (Sun enters Capricorn on 14 Jan, 21:02 LT)"] },
+  { date: 15, weekday: "Friday", tithi: "Saptami", paksa: "G", naksatra: "Revati", fast: false, events: ["Ganga Sagara Mela"] },
+  { date: 16, weekday: "Saturday", tithi: "Astami", paksa: "G", naksatra: "Asvini", fast: false, events: [] },
+  { date: 17, weekday: "Sunday", tithi: "Navami", paksa: "G", naksatra: "Bharani", fast: false, events: [] },
+  { date: 18, weekday: "Monday", tithi: "Dasami", paksa: "G", naksatra: "Krittika", fast: false, events: [] },
+  { date: 19, weekday: "Tuesday", tithi: "Ekadasi (suitable for fasting)", paksa: "G", naksatra: "Rohini", fast: true, events: ["Trisprsa Mahadvadasi", "Fasting for Putrada Ekadasi"] },
+  { date: 20, weekday: "Wednesday", tithi: "Trayodasi", paksa: "G", naksatra: "Mrigasira", fast: false, events: ["Break fast 07:14 (sunrise) - 10:58 (1/3 of daylight) LT", "Sri Jagadisa Pandita -- Appearance"] },
+  { date: 21, weekday: "Thursday", tithi: "Caturdasi", paksa: "G", naksatra: "Ardra", fast: false, events: [] },
+  { date: 22, weekday: "Friday", tithi: "Purnima", paksa: "G", naksatra: "Punarvasu", fast: false, events: ["Sri Krsna Pusya Abhiseka"] },
+  { date: 23, weekday: "Saturday", tithi: "Pratipat", paksa: "K", naksatra: "Pusyami", fast: false, events: [] },
+  { date: 24, weekday: "Sunday", tithi: "Dvitiya", paksa: "K", naksatra: "Magha", fast: false, events: [] },
+  { date: 25, weekday: "Monday", tithi: "Tritiya", paksa: "K", naksatra: "Purva-phalguni", fast: false, events: [] },
+  { date: 26, weekday: "Tuesday", tithi: "Pancami", paksa: "K", naksatra: "Uttara-phalguni", fast: false, events: ["Sri Ramacandra Kaviraja -- Disappearance", "Srila Gopala Bhatta Gosvami -- Appearance"] },
+  { date: 27, weekday: "Wednesday", tithi: "Sasti", paksa: "K", naksatra: "Hasta", fast: false, events: ["Sri Jayadeva Gosvami -- Disappearance"] },
+  { date: 28, weekday: "Thursday", tithi: "Saptami", paksa: "K", naksatra: "Citra", fast: false, events: ["Sri Locana Dasa Thakura -- Disappearance"] },
+  { date: 29, weekday: "Friday", tithi: "Astami", paksa: "K", naksatra: "Swati", fast: false, events: [] },
+  { date: 30, weekday: "Saturday", tithi: "Navami", paksa: "K", naksatra: "Visakha", fast: false, events: [] },
+  { date: 31, weekday: "Sunday", tithi: "Dasami", paksa: "K", naksatra: "Anuradha", fast: false, events: [] },
 ];
 
 const weekdays = [
@@ -330,27 +57,66 @@ const weekdays = [
   { short: "SAT", full: "Saturday" },
 ];
 
+const transcendentalMellows = [
+  "Just be sincere in your day to day life. Remember Krishna sincerely. Just remember Him. Does it take so much effort to remember? It is not a show. In your own time just remember Him. Where is the difficulty?",
+  "To satisfy Krishna means, try to follow the tenets prescribed by Him in the Bhagavad Gita, and recommended by Him in the Srimad Bhagavatam. This is the way.",
+  "Never make anything related to Krishna, a ritual. Never... Every day is a new day. Every day we have to put our hands together and every day we should be prepared to be grateful to Krishna.",
+  "We do anything and everything but we don't plan for our death. We don't even think about it. For death, this maturity must be there.",
+  "na bhaved grāhyam indriyaiḥ. By our senses we cannot grāhya (grasp).",
+  "So there must be transcendental senses. And transcendental senses means the maturity to understand. The senses have got to be purified by continuous chanting Bhagavad Gita and Srimad Bhagavatam.",
+  "We don't expect any respect, we should not expect even any praise from others. We completely mind our own sadhana.",
+  "We should have genuine attitude. But what we do is, we try to pose as a devotee, but detachment is not there. The thing is, we should be satisfied with minimum and we should 'decrease the minimum'.",
+  "Your seriousness in Krishna consciousness is tested by how long you can spend with Srimad Bhagavatam.",
+  "We never learn our lessons until and unless we come to Krishna. And that is why million births have gone by and hopefully million births will not go by so that we learn our lesson that nothing is in our hands and everything is in His hands.",
+  "If we want to do uninterrupted devotional service (bhakti), Srimad Bhagavatam gives us the secret, that you should become unmotivated.",
+  "THERE IS NO ALTERNATIVE TO 'SINCERITY'. UNLESS YOU ARE SINCERE, YOU CANNOT BE 'SERIOUS'.",
+  "The Gopis glorify Krishna by singing 'Jayati te 'dhikam janmana vraja' — By Krishna's appearance even the land is glorified. When even a land is glorified by Krishna's appearance, will you not be glorified if you chant His names (sincerely)?",
+  "But, real festival is when the mind remembers Krishna. That is the real festival. Daily we can do. We don't have to make it known to others, but we can be intense in our remembrance.",
+  "The sun may set on the body of a Vaishnava, but it never sets on his teachings and instructions. As long as we are in the platform of Srimad Bhagavatam, we will never lose the connection to the acharyas and spiritual masters.",
+  "To counteract 'envy' we must completely forget our 'sense gratification'.",
+  "Krishna consciousness, whatever it may do to us, one thing it definitely does is it improves our health.",
+  "Forgiving doesn't demand that you maintain a close relationship with the person. But forgiving always brings you closer to Krishna. We practice forgiveness because we value our relationship with Krsna more than we desire to see our enemy punished.",
+  "Unfavorable activities cannot be performed if you roast the seeds of our ideas by devotional service.",
+  "Heart should be full of Krishna. Don't take things to heart.",
+  "Be reasonable with all the living entities. We are not dealing with dead-bodies.",
+  "With the sword of knowledge, it is time now to become even more fixed in the fact that our approach to devotional service should not have any material motivation. 'Material motivation binds us even as devotees'.",
+  "We may not be pure, but we must try to change ourselves. The sincere attempt will attract Krishna.",
+  "These increasing necessities are putting us in the vicious circle of birth, death, old age and disease. If you decrease our necessities, then you win.",
+  "If you want to go to Krishna, then you have to forget about sense gratification.",
+  "We should be very particular, that whatever we are consuming from anybody, we should in any form return it.",
+  "Chanting our (japa) rounds, Gayatris... they are all (our) appointments with Krishna.",
+  "Unless you make your life to the most possible simple way, you will not have the time to go through the scriptures or understand the scriptures. This is the main instruction of the scriptures.",
+  "Four regulative principles have got to be strictly followed. It is four - not three or three and a half.",
+  "Take out some time everyday from your busy life and try to find a quiet corner in your place and chant (Hare Krishna) or read Srila Prabhupada's books. This way try to be alone with Krishna.",
+  "You have to realise. You have to hear first-Shravanam. Then Supathan-you have to study. Hearing & studying alone is not enough, then Vicaarana paro — again & again you have to think over these things. Then your intellect will help you. Nobody else can help you. Srila Prabhupada has given the process.",
+  "Every soul is unique. Understand your position and conduct your activities according to the instructions of Bhagavatam. Be honest, remember Krishna intensely in all your activities. Don't hanker and you will have your freedom to preach. This I guarantee.",
+];
+
 export default function CalendarPage() {
   const [selectedDay, setSelectedDay] = useState<CalendarDay | null>(null);
+  const [location, setLocation] = useState<"India" | "New Zealand" | "Australia">("India");
 
-  /*
-   * September 1, 2026 is Tuesday.
-   * Sunday = 0, Monday = 1, Tuesday = 2.
-   */
-  const firstDayOffset = 2;
+  const currentMonth = {
+    name: "JANUARY 2027",
+    shortName: "January 2027",
+    days: january2027,
+    firstDayOffset: 5,
+    todayDate: null,
+    masa: "Pausa (Narayana) Masa, Gaurabda 540",
+  };
 
   const cells: (CalendarDay | null)[] = [
-    ...Array<null>(firstDayOffset).fill(null),
-    ...september2026,
+    ...Array<null>(currentMonth.firstDayOffset).fill(null),
+    ...currentMonth.days,
   ];
 
-  // Current date for this prototype.
-  // September 15 is highlighted as "Today".
-  const todayDate = 15;
+  const today = null;
 
-  const today = september2026.find(
-    (day) => day.date === todayDate
-  );
+  const locationLabel = location === "India"
+    ? "Bombay [India]"
+    : location === "New Zealand"
+      ? "Auckland [New Zealand]"
+      : "Sydney [Australia]";
 
   return (
     <main className="min-h-screen bg-[#f5efe7] text-[#33251f]">
@@ -387,91 +153,57 @@ export default function CalendarPage() {
         <div className="overflow-hidden rounded-[2rem] border border-[#8b5638]/15 bg-[#fffaf5] shadow-[0_25px_70px_rgba(76,45,30,0.12)]">
 
 
-          {/* ================= RADHA KRISHNA IMAGE ================= */}
+          {/* ================= TRANSCENDENTAL MELLOW ================= */}
 
-          <div className="relative w-full bg-[#3d2117]">
+          <div className="relative isolate overflow-hidden border-b border-[#8b5638]/15 bg-[#4b2a1d] px-5 py-10 text-center sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(226,184,137,0.22),transparent_38%),linear-gradient(135deg,#56331f,#322017)]" />
+            <div className="absolute -left-16 top-1/2 h-48 w-48 rounded-full border border-[#f1d2ad]/10" />
+            <div className="absolute -right-16 top-1/2 h-48 w-48 rounded-full border border-[#f1d2ad]/10" />
 
-            <img
-              src="/radhaneelmadhav.jpg"
-              alt="Radha Neel Madhav"
-              className="block h-auto max-h-[620px] w-full object-contain"
-            />
+            <div className="relative mx-auto max-w-4xl">
+              <div className="mx-auto mb-5 flex items-center justify-center gap-3">
+                <span className="h-px w-10 bg-[#d3a66f] sm:w-16" />
+                <span className="text-xs text-[#f0c98f]">✦</span>
+                <span className="h-px w-10 bg-[#d3a66f] sm:w-16" />
+              </div>
 
+              <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#e6c79e] sm:text-xs">Daily reflection</p>
+              <h2 className="mt-3 font-serif text-2xl font-medium tracking-wide text-[#fff6e9] sm:text-4xl">
+                HH Mahavishnu Goswami Maharaj&apos;s<br className="hidden sm:block" /> Transcendental Mellows
+              </h2>
+
+              <div className="mt-7 rounded-[1.75rem] border border-[#e5c39a]/20 bg-[#fffaf2]/8 px-6 py-7 backdrop-blur-sm sm:px-12 sm:py-9">
+                <span className="block font-serif text-4xl leading-none text-[#dcb786]">“</span>
+                <p className="-mt-3 font-serif text-lg leading-8 text-[#fffaf2] sm:text-2xl sm:leading-[1.55]">
+                  {transcendentalMellows[
+                    (((selectedDay?.date ?? currentMonth.todayDate ?? 1) - 1) % transcendentalMellows.length)
+                  ]}
+                </p>
+                <span className="mx-auto mt-4 block h-px w-12 bg-[#d3a66f]/60" />
+                <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#dcb786]">
+                  Day {(selectedDay?.date ?? currentMonth.todayDate ?? 1).toString().padStart(2, "0")}
+                </p>
+              </div>
+            </div>
           </div>
 
 
           {/* ================= CALENDAR TITLE AREA ================= */}
 
           <div className="relative border-b border-[#8b5638]/15 bg-[#fff8ef] px-5 py-7 text-center sm:px-8 sm:py-9">
-
-            {/* Small decorative line */}
             <div className="mx-auto mb-4 flex items-center justify-center gap-3">
               <span className="h-px w-12 bg-[#c47a35]" />
               <span className="text-[#b9692e]">✦</span>
               <span className="h-px w-12 bg-[#c47a35]" />
             </div>
 
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a85f2c]">
-              Vaishnava Calendar
-            </p>
-
-            <h1 className="mt-2 font-serif text-4xl font-bold tracking-wide text-[#8e3f20] sm:text-5xl">
-              SEPTEMBER 2026
-            </h1>
-
-            <p className="mt-3 text-sm font-medium text-[#68483a] sm:text-base">
-              Auckland [New Zealand]
-            </p>
-
-            <p className="mt-1 text-xs text-[#977665] sm:text-sm">
-              Bhadra (Hrsikesa) Masa, Gaurabda 540
-            </p>
-
-          </div>
-
-
-          {/* ================= TODAY BAR ================= */}
-
-          {today && (
-            <div className="border-b border-[#8b5638]/15 bg-[#f8ead8] px-4 py-4 sm:px-7">
-
-              <div className="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-
-                <div className="flex items-center gap-3">
-
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#b76b30] text-white">
-                    <span className="text-lg">•</span>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#a85f2c]">
-                      Today
-                    </p>
-
-                    <p className="text-base font-semibold text-[#442c22]">
-                      {today.date} September 2026
-                    </p>
-                  </div>
-
-                </div>
-
-
-                <div className="sm:text-right">
-
-                  <p className="text-sm font-medium text-[#5f4437]">
-                    {today.tithi}
-                  </p>
-
-                  <p className="text-xs text-[#977665]">
-                    {today.paksa} · {today.naksatra}
-                  </p>
-
-                </div>
-
-              </div>
-
+            <div className="mx-auto max-w-5xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a85f2c]">Vaishnava Calendar</p>
+              <h1 className="mt-2 font-serif text-3xl font-bold tracking-wide text-[#8e3f20] sm:text-5xl">{currentMonth.name}</h1>
+              <p className="mt-3 text-sm font-medium text-[#68483a] sm:text-base">{locationLabel}</p>
+              <p className="mt-1 text-xs text-[#977665] sm:text-sm">{currentMonth.masa}</p>
             </div>
-          )}
+          </div>
 
 
           {/* ================= WEEKDAY HEADERS ================= */}
@@ -512,7 +244,7 @@ export default function CalendarPage() {
                 );
               }
 
-              const isToday = day.date === todayDate;
+              const isToday = currentMonth.todayDate !== null && day.date === currentMonth.todayDate;
               const hasEvents = day.events.length > 0;
 
               return (
@@ -531,13 +263,6 @@ export default function CalendarPage() {
                     ${hasEvents ? "bg-[#fffaf1]" : ""}
                   `}
                 >
-
-                  {/* TODAY marker */}
-                  {isToday && (
-                    <span className="absolute right-2 top-2 rounded-full bg-[#c47a35] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white sm:right-3 sm:top-3 sm:text-[9px]">
-                      Today
-                    </span>
-                  )}
 
 
                   {/* Date number */}
@@ -655,11 +380,11 @@ export default function CalendarPage() {
               <div>
 
                 <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#aa632e]">
-                  September 2026
+                  {currentMonth.shortName}
                 </p>
 
                 <h2 className="mt-2 text-3xl font-semibold text-[#392820]">
-                  {selectedDay.date} September
+                  {selectedDay.date} {currentMonth.shortName}
                 </h2>
 
               </div>
