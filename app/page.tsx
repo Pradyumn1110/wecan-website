@@ -56,12 +56,12 @@ export default function Home() {
 	return (
 		<main className="min-h-screen bg-[#f7f3eb] text-[#30251f]">
 			<header className="sticky top-0 z-50 border-b border-[#4b2e24]/10 bg-[#f7f3eb]/95 backdrop-blur-md">
-				<div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+				<div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:h-24 sm:px-8 lg:px-12">
 					<a href="#" className="flex items-center" aria-label="Home">
 						<img
 							src="/We%20can%20Logo.png"
 							alt="Hare Krishna WECAN"
-							className="h-16 w-auto object-contain"
+							className="h-12 w-auto object-contain sm:h-16"
 						/>
 					</a>
 
@@ -118,25 +118,25 @@ export default function Home() {
 				<div className="pointer-events-none absolute -left-20 bottom-0 h-80 w-80 rounded-full bg-[#8c6049]/10 blur-3xl" />
 				<div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.9),_transparent_45%)]" />
 
-				<div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 lg:px-12 lg:pb-20 lg:pt-16">
-					<div className="overflow-hidden rounded-[2.25rem] border border-[#4b2e24]/10 bg-[#fffdf9]/80 shadow-[0_24px_70px_rgba(74,44,30,0.08)] backdrop-blur-sm">
-						<div className="grid gap-8 p-5 lg:grid-cols-[1.15fr_0.85fr] lg:p-8">
-							<div className="flex flex-col justify-center">
-								<div className="mb-7 flex items-center gap-4">
+				<div className="relative mx-auto max-w-[1440px] px-3 pb-12 pt-8 sm:px-8 lg:px-12 lg:pb-20 lg:pt-16">
+					<div className="overflow-hidden rounded-3xl border border-[#4b2e24]/10 bg-[#fffdf9]/80 shadow-[0_24px_70px_rgba(74,44,30,0.08)] backdrop-blur-sm">
+						<div className="grid gap-6 p-3 sm:gap-8 sm:p-5 lg:grid-cols-[1.15fr_0.85fr] lg:p-8">
+							<div className="flex flex-col justify-center px-2 pt-3 sm:px-0 sm:pt-0">
+								<div className="mb-5 flex items-center gap-3 sm:mb-7 sm:gap-4">
 									<span className="h-px w-12 bg-[#a66a35]" />
 									<span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a66a35]">
 										Hare Krishna - WECAN
 									</span>
 								</div>
 
-								<h1 className="max-w-4xl text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#392820] sm:text-5xl lg:text-7xl">
+								<h1 className="max-w-4xl text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[#392820] sm:text-5xl lg:text-7xl">
 									Welcome to Hare Krishna - WECAN:
 									<span className="mt-3 block text-[#8b6854]">
 										(Est: 19th April 2002)
 									</span>
 								</h1>
 
-								<div className="mt-10 max-w-3xl space-y-6 text-base leading-8 text-[#654d40] sm:text-lg">
+								<div className="mt-6 max-w-3xl space-y-4 text-sm leading-7 text-[#654d40] sm:mt-10 sm:space-y-6 sm:text-lg sm:leading-8">
 									<p>
 										May the blessings of our Dear Lordships Sri Sri Radha
 										Krishna be on us all.
@@ -163,7 +163,7 @@ export default function Home() {
 									</p>
 								</div>
 
-								<div className="mt-10 flex flex-wrap items-center gap-4">
+								<div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
 									<a
 										href="#about"
 										className="rounded-full bg-[#6f4939] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#54372c]"
@@ -179,14 +179,14 @@ export default function Home() {
 								</div>
 							</div>
 
-							<div className="relative min-h-[380px] overflow-hidden rounded-[2rem] border border-[#4b2e24]/10 bg-[#f1e7dc]">
+							<div className="relative min-h-[300px] overflow-hidden rounded-3xl border border-[#4b2e24]/10 bg-[#f1e7dc] sm:min-h-[380px] lg:rounded-[2rem]">
 								<img
 									src="/radhaneelmadhav.jpg"
 									alt="Radha Neel Madhav"
 									className="h-full w-full object-cover object-center"
 								/>
 								<div className="absolute inset-0 bg-gradient-to-t from-[#2f231d]/55 via-[#2f231d]/10 to-transparent" />
-								<div className="absolute inset-x-0 bottom-0 p-6">
+								<div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 lg:p-10">
 									<div className="rounded-2xl border border-white/20 bg-[#fffdf9]/10 p-4 backdrop-blur-sm">
 										<p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#f4e4d0]">
 											Hare Krishna - WECAN
@@ -204,8 +204,8 @@ export default function Home() {
 			</section>
 
 			<section id="about" className="border-y border-[#4b2e24]/10 bg-[#fffdf9]">
-				<div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-					<div className="grid gap-14 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+				<div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12 lg:py-24">
+					<div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
 						<div>
 							<p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a66a35]">
 								Mission statement
@@ -215,7 +215,7 @@ export default function Home() {
 						</div>
 
 						<div>
-							<p className="text-xl leading-9 text-[#574238] sm:text-2xl sm:leading-10">
+							<p className="text-lg leading-8 text-[#574238] sm:text-xl sm:leading-9 lg:text-2xl lg:leading-10">
 								"Under the auspice and careful guidance of His Holiness
 								Mahavishnu Goswami Maharaj, Srila Gurudeva, to undertake
 								systematic study of the science of Krsna Consciousness as
@@ -451,7 +451,7 @@ export default function Home() {
 			</section>
 
 			<section id="photos" className="bg-[#fffdf9]">
-				<div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+				<div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 lg:px-12 lg:py-24">
 					<div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
 						<div>
 							<p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a66a35]">
@@ -476,7 +476,7 @@ export default function Home() {
 							href={program.href}
 							target="_blank"
 							rel="noreferrer"
-							className="group relative min-h-[420px] overflow-hidden lg:min-h-[520px]"
+							className="group relative min-h-[300px] overflow-hidden sm:min-h-[420px] lg:min-h-[520px]"
 						>
 							<img
 								src={program.image}
@@ -484,11 +484,11 @@ export default function Home() {
 								className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]"
 							/>
 							<div className="absolute inset-0 bg-gradient-to-t from-[#2a201d]/80 via-[#2a201d]/10 to-transparent" />
-							<div className="absolute bottom-0 left-0 p-7 sm:p-10">
+							<div className="absolute bottom-0 left-0 p-5 sm:p-7 lg:p-10">
 								<p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#f0d0a5]">
 									{program.date} · Recent programme
 								</p>
-								<h3 className="mt-4 max-w-2xl text-3xl font-medium leading-tight text-white sm:text-5xl">
+								<h3 className="mt-3 max-w-2xl text-2xl font-medium leading-tight text-white sm:mt-4 sm:text-3xl lg:text-5xl">
 									{program.title}
 								</h3>
 								<span className="mt-6 inline-flex rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm">
@@ -497,13 +497,13 @@ export default function Home() {
 							</div>
 						</a>
 
-						<div className="flex flex-col justify-center gap-3 p-4 sm:p-5">
+						<div className="flex gap-3 overflow-x-auto p-3 lg:flex-col lg:justify-center lg:overflow-visible lg:p-5">
 							{recentPrograms.map((item, index) => (
 								<button
 									key={item.title}
 									type="button"
 									onClick={() => setActiveProgram(index)}
-									className={`grid grid-cols-[92px_1fr] items-center gap-4 rounded-2xl p-3 text-left transition ${
+									className={`grid min-w-[240px] grid-cols-[92px_1fr] items-center gap-3 rounded-2xl p-2 text-left transition sm:min-w-0 sm:gap-4 sm:p-3 lg:w-full ${
 										activeProgram === index
 											? "bg-[#392820] text-white"
 											: "bg-[#fffdf9] text-[#392820] hover:bg-[#eee2d4]"

@@ -151,13 +151,13 @@ export default function CalendarPage() {
       {/* ================= HEADER ================= */}
 
       <header className="border-b border-[#5c3928]/10 bg-[#fffdf9]">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:h-20 sm:px-8 lg:px-10">
 
           <a href="/" aria-label="WECAN Home">
             <img
               src="/We%20can%20Logo.png"
               alt="Hare Krishna WECAN"
-              className="h-14 w-auto object-contain"
+              className="h-11 w-auto object-contain sm:h-14"
             />
           </a>
 
@@ -174,7 +174,7 @@ export default function CalendarPage() {
 
       {/* ================= MAIN CALENDAR ================= */}
 
-      <section className="mx-auto max-w-6xl px-3 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <section className="mx-auto max-w-6xl px-2 py-4 sm:px-6 sm:py-12 lg:px-8">
 
         {/* Entire calendar artwork */}
         <div className="overflow-hidden rounded-[2rem] border border-[#8b5638]/15 bg-[#fffaf5] shadow-[0_25px_70px_rgba(76,45,30,0.12)]">
@@ -182,7 +182,7 @@ export default function CalendarPage() {
 
           {/* ================= TRANSCENDENTAL MELLOW ================= */}
 
-          <div className="relative isolate overflow-hidden border-b border-[#8b5638]/15 bg-[#4b2a1d] px-5 py-10 text-center sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+          <div className="relative isolate overflow-hidden border-b border-[#8b5638]/15 bg-[#4b2a1d] px-4 py-7 text-center sm:px-10 sm:py-14 lg:px-16 lg:py-16">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(226,184,137,0.22),transparent_38%),linear-gradient(135deg,#56331f,#322017)]" />
             <div className="absolute -left-16 top-1/2 h-48 w-48 rounded-full border border-[#f1d2ad]/10" />
             <div className="absolute -right-16 top-1/2 h-48 w-48 rounded-full border border-[#f1d2ad]/10" />
@@ -195,13 +195,13 @@ export default function CalendarPage() {
               </div>
 
               <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-[#e6c79e] sm:text-xs">Daily reflection</p>
-              <h2 className="mt-3 font-serif text-2xl font-medium tracking-wide text-[#fff6e9] sm:text-4xl">
+              <h2 className="mt-3 font-serif text-xl font-medium tracking-wide text-[#fff6e9] sm:text-4xl">
                 HH Mahavishnu Goswami Maharaj&apos;s<br className="hidden sm:block" /> Transcendental Mellows
               </h2>
 
-              <div className="mt-7 rounded-[1.75rem] border border-[#e5c39a]/20 bg-[#fffaf2]/8 px-6 py-7 backdrop-blur-sm sm:px-12 sm:py-9">
+              <div className="mt-5 rounded-2xl border border-[#e5c39a]/20 bg-[#fffaf2]/8 px-4 py-5 backdrop-blur-sm sm:mt-7 sm:rounded-[1.75rem] sm:px-12 sm:py-9">
                 <span className="block font-serif text-4xl leading-none text-[#dcb786]">“</span>
-                <p className="-mt-3 font-serif text-lg leading-8 text-[#fffaf2] sm:text-2xl sm:leading-[1.55]">
+                <p className="-mt-3 font-serif text-base leading-7 text-[#fffaf2] sm:text-2xl sm:leading-[1.55]">
                   {transcendentalMellows[
                     ((quoteDay - 1) % transcendentalMellows.length)
                   ]}
@@ -217,7 +217,7 @@ export default function CalendarPage() {
 
           {/* ================= CALENDAR TITLE AREA ================= */}
 
-          <div className="relative border-b border-[#8b5638]/15 bg-[#fff8ef] px-5 py-7 text-center sm:px-8 sm:py-9">
+          <div className="relative border-b border-[#8b5638]/15 bg-[#fff8ef] px-3 py-5 text-center sm:px-8 sm:py-9">
             <div className="mx-auto mb-4 flex items-center justify-center gap-3">
               <span className="h-px w-12 bg-[#c47a35]" />
               <span className="text-[#b9692e]">✦</span>
@@ -226,19 +226,19 @@ export default function CalendarPage() {
 
             <div className="mx-auto max-w-5xl">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a85f2c]">Vaishnava Calendar</p>
-              <h1 className="mt-2 font-serif text-3xl font-bold tracking-wide text-[#8e3f20] sm:text-5xl">{currentMonth.name}</h1>
+              <h1 className="mt-2 font-serif text-2xl font-bold tracking-wide text-[#8e3f20] sm:text-5xl">{currentMonth.name}</h1>
               <p className="mt-3 text-sm font-medium text-[#68483a] sm:text-base">{locationLabel}</p>
               <p className="mt-1 text-xs text-[#977665] sm:text-sm">{currentMonth.masa}</p>
             </div>
 
-            <div className="mx-auto mt-5 flex w-fit flex-wrap items-center justify-center gap-1 rounded-full border border-[#8b5638]/15 bg-[#fffdf9] p-1" aria-label="Calendar location">
+            <div className="mx-auto mt-4 flex w-full max-w-sm items-center justify-center gap-1 rounded-full border border-[#8b5638]/15 bg-[#fffdf9] p-1 sm:mt-5 sm:w-fit" aria-label="Calendar location">
               {(["India", "New Zealand", "Australia"] as const).map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => changeLocation(item)}
                   aria-pressed={location === item}
-                  className={`rounded-full px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] transition sm:px-4 ${location === item ? "bg-[#70452f] text-white shadow-sm" : "text-[#70452f] hover:bg-[#f4e7d8]"}`}
+                  className={`flex-1 rounded-full px-2 py-2 text-[9px] font-bold uppercase tracking-[0.08em] transition sm:flex-none sm:px-4 sm:text-[10px] ${location === item ? "bg-[#70452f] text-white shadow-sm" : "text-[#70452f] hover:bg-[#f4e7d8]"}`}
                 >
                   {item}
                 </button>
@@ -280,7 +280,7 @@ export default function CalendarPage() {
                 return (
                   <div
                     key={`empty-${index}`}
-                    className="min-h-[120px] bg-[#faf5ef] sm:min-h-[170px]"
+                    className="min-h-[92px] bg-[#faf5ef] sm:min-h-[170px]"
                   />
                 );
               }
@@ -298,7 +298,7 @@ export default function CalendarPage() {
                     setSelectedDay(day);
                   }}
                   className={`
-                    group relative flex min-h-[120px] flex-col
+                    group relative flex min-h-[92px] flex-col
                     bg-[#fffdf9] p-2 text-left
                     transition-all duration-200
                     hover:z-10 hover:bg-[#fff3e4]
@@ -423,7 +423,7 @@ export default function CalendarPage() {
         >
 
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[2rem] bg-[#fffdf9] shadow-2xl"
+            className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-[#fffdf9] shadow-2xl sm:rounded-[2rem]"
             onClick={(event) => event.stopPropagation()}
           >
 
