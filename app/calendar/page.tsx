@@ -94,6 +94,7 @@ const transcendentalMellows = [
 
 export default function CalendarPage() {
   const [selectedDay, setSelectedDay] = useState<CalendarDay | null>(null);
+  const [quoteDay, setQuoteDay] = useState(1);
   const [location, setLocation] = useState<"India" | "New Zealand" | "Australia">("India");
 
   const currentMonth = {
@@ -109,8 +110,6 @@ export default function CalendarPage() {
     ...Array<null>(currentMonth.firstDayOffset).fill(null),
     ...currentMonth.days,
   ];
-
-  const today = null;
 
   const locationLabel = location === "India"
     ? "Bombay [India]"
@@ -176,12 +175,12 @@ export default function CalendarPage() {
                 <span className="block font-serif text-4xl leading-none text-[#dcb786]">“</span>
                 <p className="-mt-3 font-serif text-lg leading-8 text-[#fffaf2] sm:text-2xl sm:leading-[1.55]">
                   {transcendentalMellows[
-                    (((selectedDay?.date ?? currentMonth.todayDate ?? 1) - 1) % transcendentalMellows.length)
+                    ((quoteDay - 1) % transcendentalMellows.length)
                   ]}
                 </p>
                 <span className="mx-auto mt-4 block h-px w-12 bg-[#d3a66f]/60" />
                 <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#dcb786]">
-                  Day {(selectedDay?.date ?? currentMonth.todayDate ?? 1).toString().padStart(2, "0")}
+                  Day {quoteDay.toString().padStart(2, "0")}
                 </p>
               </div>
             </div>
@@ -251,7 +250,10 @@ export default function CalendarPage() {
                 <button
                   key={day.date}
                   type="button"
-                  onClick={() => setSelectedDay(day)}
+                  onClick={() => {
+                    setQuoteDay(day.date);
+                    setSelectedDay(day);
+                  }}
                   className={`
                     group relative flex min-h-[120px] flex-col
                     bg-[#fffdf9] p-2 text-left
